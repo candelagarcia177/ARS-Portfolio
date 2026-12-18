@@ -95,4 +95,4 @@ No empirical or psychometric validation has been conducted. Synthetic tests veri
 
 ## Licensing
 
-Private review draft. Licensing and distribution terms will be confirmed before release.
+Copyright © 2026 Candela García. All rights reserved. This repository presents selected computational methods for academic evaluation. The complete ARS instrument and scientific model are not distributed.
