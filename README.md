@@ -75,9 +75,18 @@ Ten automated checks pass on Python 3.12.16. Internal comparisons with the origi
 
 ## Scientific notebook and interactive demo
 
-The computational notebook explores mathematical behaviour, uncertainty, calibration, identifiability and human-to-AI transfer with synthetic data. The interactive demo illustrates participant and researcher workflows using fictional inputs.
+**[Computational notebook](notebooks/ARS_Computational_Experiments.ipynb).** Presents selected synthetic experimental findings and reproduces evaluation metrics from included aggregate data. The reserved scoring engine and threshold optimisation are not rerun.
 
-Access links are pending distribution review. Do not enter real personal or psychological information into the demonstration.
+To run the notebook locally with Python 3.12, install its dependencies and open it in Jupyter:
+
+```bash
+python -m pip install notebook pandas matplotlib
+python -m notebook notebooks/ARS_Computational_Experiments.ipynb
+```
+
+Run all cells in order. The notebook requires no external data files or private modules.
+
+**[Interactive demo](https://ars-project-dnyy.onrender.com/).** Explore the Participant Workspace and Researcher Workspace with fictional inputs. Do not enter real personal or psychological information into the demonstration.
 
 ## Limitations
 
