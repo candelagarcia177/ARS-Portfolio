@@ -55,7 +55,9 @@ Run all cells in order. No external data or private modules are required.
 
 [Open ARS](https://ars-project-dnyy.onrender.com/)
 
-Explore the Participant Workspace and Researcher Workspace with fictional inputs. Do not enter real personal or psychological information.
+Explore the Participant Workspace and Researcher Workspace with fictional inputs. Do not enter real personal or psychological information. The demo supports submission and revision during the original seven-day assessment window; this is not formal scientific assessment completion.
+
+The Researcher Workspace provides six descriptive views: Overview, Participants, Comparative Analysis (H1–H4), Model Evaluation, Longitudinal Analysis, and Data & Export. It distinguishes self-reported positioning, computed significance and estimated positioning; AI interaction profiles are contextual descriptors, not scoring inputs. The export includes structured CSV/JSON and metadata within the authorised scope, with a MATLAB import script. The prototype does not perform inferential hypothesis testing or empirical calibration. Longitudinal visualisation is not a guarantee of study-length data retention; the public demo is not a formal longitudinal study.
 
 ## Scope and authorship
 
