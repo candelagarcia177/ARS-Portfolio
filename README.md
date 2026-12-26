@@ -2,78 +2,92 @@
 
 **Candela García · Independent research project · 2026**
 
-ARS is a psychology-led computational research prototype for investigating how conversational AI becomes affectively and relationally significant to individuals, and how its position within their relational networks compares with that of human referents. Drawing on the Convoy Model of Social Relations, it connects a psychological research question with a formal computational model and an interactive research environment.
+ARS is a psychology-led psychocomputational research prototype investigating affective-relational significance across human and conversational AI referents. The accompanying scientific portfolio explains the theoretical rationale, mathematical formulation and proposed empirical research. This repository documents the technical architecture and provides selected executable computational methods.
 
-[**Explore the interactive prototype**](https://ars-project-dnyy.onrender.com/) · [**View the computational experiments**](notebooks/ARS_Computational_Experiments.ipynb)
+[Interactive prototype](https://ars-project-dnyy.onrender.com/) · [Computational experiments](notebooks/ARS_Computational_Experiments.ipynb)
 
-## 1. Research framework
+## 1. Architecture
 
-The project addresses two complementary questions:
+```mermaid
+flowchart TD
+    Q["Research question: human–AI relational significance"] --> T["Convoy Model of Social Relations"]
+    T --> H["HMT: participant-reported position"]
+    T --> P["Structured assessment: 15 items / 10 properties"]
+    P --> S["ARS: significance score"]
+    P --> C["Central psychological constraints"]
+    S --> A["ARP: ordinal classification"]
+    C --> A
+    H -. "Human reference labels for calibration only" .-> L["Constrained threshold learning"]
+    S -. "Human development scores" .-> L
+    C -. "Fixed constraints" .-> L
+    L -->|"Frozen thresholds"| A
+    H --> Y["Psychological investigation"]
+    P --> Y
+    S --> Y
+    H --> M["Methodological investigation"]
+    P --> M
+    S --> M
+    A --> M
+    Y --- D["Longitudinal research design"]
+    M --- D
+    D --- R["Interactive research environment"]
+    classDef psych fill:#fff,stroke:#b786a0,color:#222
+    classDef comp fill:#fff,stroke:#9983b2,color:#222
+    classDef neutral fill:#fff,stroke:#999,color:#222
+    class Q,T,H,P,Y psych
+    class S,C,A,L,M comp
+    class D,R neutral
+```
 
-- **Psychological:** To what extent can conversational AI acquire affective-relational significance and occupy positions comparable to human relationships?
-- **Computational:** Can psychologically grounded relational properties be formalised to estimate significance and predict relational positioning?
+The diagram represents the scientific and computational architecture, not a deployment topology. HMT is a subjective reference criterion, not objective ground truth. ARS is a theory-driven score with a finite attainable set; ARP is an ordinal estimate. HMT is not an input to ARS or to frozen ARP inference.
 
-The framework distinguishes three complementary measures:
+The implementation separates assessment and visualisation, data management, the Python computational engine and offline calibration. The public repository contains selected adaptations rather than the complete application.
 
-| Measure | What it represents |
+## 2. Research environments
+
+| Workspace | Function |
 | --- | --- |
-| **HMT — Hierarchical Mapping Technique** | Participant-reported positioning of a referent within the relational network. |
-| **ARS — Affective-Relational Significance** | A continuous, theory-driven estimate of relational significance. |
-| **ARP — Affective-Relational Position** | An ordinal model estimate of relational positioning. |
+| Participant | Interactive relational mapping and structured assessment. |
+| Researcher | Descriptive exploration, model evaluation, longitudinal visualisation and structured export. |
 
-HMT provides a subjective reference for evaluating ARP, not an objective ground truth. ARS and ARP remain distinct outputs. The accompanying scientific portfolio documents the theoretical rationale, mathematical formalisation and proposed empirical study.
-
-## 2. Interactive research prototype
-
-[Open ARS](https://ars-project-dnyy.onrender.com/)
-
-The **Participant Workspace** demonstrates relational mapping and assessment. The **Researcher Workspace** organises the resulting information into six descriptive views:
+The researcher workspace contains six views:
 
 | View | Purpose |
 | --- | --- |
-| Overview | Summarise the available assessments and sample composition. |
-| Participants | Inspect individual relational networks and assessments. |
-| Comparative Analysis | Explore the four research hypotheses through descriptive comparisons. |
-| Model Evaluation | Compare observed HMT positioning with estimated ARP. |
-| Longitudinal Analysis | Explore changes across available assessment occasions. |
-| Data & Export | Access structured CSV/JSON data and metadata within the authorised scope, with a MATLAB import script. |
+| Overview | Available assessments and sample composition. |
+| Participants | Individual relational networks and assessments. |
+| Comparative Analysis | ARS, HMT positioning, property configurations and applicability/evaluability across referent types and AI interaction profiles. |
+| Model Evaluation | Correspondence between reported HMT positions and estimated ARP. |
+| Longitudinal Analysis | Changes across available assessment occasions. |
+| Data & Export | CSV/JSON data and metadata within the authorised scope, with a MATLAB import script. |
 
-### From hypotheses to analysis
+The current demonstration retains legacy H1–H4 labels in Comparative Analysis; these are not the definitive research questions in the revised scientific portfolio. AI interaction profiles describe context of use and are not scoring inputs. Predominantly instrumental use does not imply exclusive instrumental use.
 
-| Research hypothesis | Descriptive evidence displayed |
+**Demonstration scope.** Use fictional inputs, not real personal or psychological information. Assessments can be revised during their original seven-day window; submission is not formal research assessment completion. Empirical calibration is not displayed because the demonstration sample is insufficient for meaningful fitting. The demo does not perform inferential hypothesis testing or empirical validation. Longitudinal visualisation does not guarantee study-length data retention.
+
+## 3. Repository and computational methods
+
+| Path | Purpose |
 | --- | --- |
-| **H1 — Significance.** AI relationships extending beyond exclusively instrumental use exhibit greater ARS, potentially reaching levels comparable to those of certain human referents. | ARS distributions by referent type and AI interaction profile, including within-participant comparisons with human referents. |
-| **H2 — Positioning.** Exclusively instrumental AI referents tend to remain outside the personal convoy, whereas AI referents involved in personal relationships may occupy its different circles, attaining more central positions than certain human referents. | Separate HMT and ARP position distributions and comparisons with the participant's human referents. |
-| **H3 — Applicability.** Exclusively instrumental AI relationships exhibit a higher frequency of non-applicability of relational properties than personal AI relationships. | Frequencies and proportions of non-applicable responses (NA) across interaction profiles; non-evaluable (NE) and unrecorded responses are distinguished. |
-| **H4 — Configuration.** Human and AI relationships may attain comparable levels of ARS through different configurations of psychological properties. | Comparisons of relational property profiles within selected ARS ranges, without assuming statistical equivalence. |
+| [`ars_methods/normalization.py`](ars_methods/normalization.py) | Exact normalisation of numerical responses. |
+| [`ars_methods/partition.py`](ars_methods/partition.py) | Deterministic participant-level partitioning for human calibration, human evaluation and held-out AI observations. |
+| [`ars_methods/calibration.py`](ars_methods/calibration.py) | Direct grid-search adaptation of participant-balanced ordinal loss minimisation using precomputed scores and caller-supplied thresholds and ceilings. |
+| [`tests/`](tests/) | Automated verification using synthetic technical fixtures. |
+| [`notebooks/`](notebooks/) | Computational experiment summaries and reproducible aggregate metric calculations. |
 
-AI interaction profiles describe the context of use; they are not inputs to the scoring model. The predominantly instrumental profile does not establish exclusive instrumental use.
+The public calibration method uses exact rational arithmetic, ordered threshold domains and deterministic tie-breaking. It rejects non-human calibration records and non-technical provenance labels. Participant partitioning keeps repeated observations of a participant together and excludes development AI observations from fitting. The original implementation uses a faster algebraic optimisation; the public adaptation evaluates candidates directly.
 
-**Demonstration scope.** Use fictional inputs, not real personal or psychological information. Assessments can be revised during their original seven-day window; submission is not formal research assessment completion. Empirical model calibration is not displayed in this version because the small demonstration sample is insufficient for meaningful calibration. The calibration methodology and computational framework have been developed; the demo does not perform inferential hypothesis testing or empirical validation. Longitudinal visualisation does not guarantee study-length data retention.
+These modules do not reproduce the reserved scoring engine, psychological constraints or original parameter configuration.
 
-## 3. Computational implementation
+## 4. Installation and verification
 
-This repository provides selected, independently executable adaptations of the original implementation. The full instrument, scoring engine, actual model parameters and classification constraints are reserved.
-
-| Component | Purpose |
-| --- | --- |
-| [`normalization.py`](ars_methods/normalization.py) | Exact normalisation of numerical responses. |
-| [`partition.py`](ars_methods/partition.py) | Deterministic participant-level partitioning for human calibration, human evaluation and held-out AI observations. |
-| [`calibration.py`](ars_methods/calibration.py) | Participant-balanced ordinal loss minimisation over externally supplied ordered threshold domains and constraints, using precomputed scores. |
-| [`tests/`](tests/) | Automated verification of the selected methods with artificial inputs. |
-| [`notebooks/`](notebooks/) | Standalone computational results analysis. |
-
-The supervised calibration procedure separates participants across partitions and reserves AI observations for held-out evaluation. This illustrates the calibration methodology without disclosing the original parameters or fitting the model to demonstration responses.
-
-### Run the technical repository
-
-Python 3.12. The selected methods use only the standard library. From the repository root:
+Python 3.12. The selected computational methods use only the standard library. From the repository root:
 
 ```bash
 python -m unittest discover -s tests -v
 ```
 
-All ten automated checks pass on Python 3.12.16.
+The previously recorded verification reported ten passing automated checks on Python 3.12.16.
 
 ```python
 from ars_methods.normalization import normalize_response
@@ -81,23 +95,23 @@ from ars_methods.normalization import normalize_response
 print(normalize_response(3))  # 1/2
 ```
 
-## 4. Computational experiments
+## 5. Computational experiments
 
-[**Open the notebook — ARS Computational Experiments**](notebooks/ARS_Computational_Experiments.ipynb)
+[Open the computational notebook](notebooks/ARS_Computational_Experiments.ipynb)
 
-The notebook examines mathematical behaviour, synthetic calibration and generalisation under a changed label mechanism. It presents selected findings of the original computational experiments and reproduces evaluation metrics using included aggregate synthetic data. In particular, improvement under the synthetic generating rule does not necessarily transfer when that rule changes.
-
-To execute locally:
+The notebook documents controlled mathematical behaviour, incomplete information, synthetic calibration and independent evaluation under a changed label mechanism. It recalculates selected metrics from included aggregate synthetic outputs.
 
 ```bash
 python -m pip install notebook pandas matplotlib
 python -m notebook notebooks/ARS_Computational_Experiments.ipynb
 ```
 
-Run all cells in order. No external data or private modules are required. The notebook does not rerun the reserved scoring engine or fit the original thresholds. These computational checks are not empirical evidence for H1–H4 or validation of a psychological instrument.
+Run all cells in order. No external data or private modules are required. The notebook does not rerun the reserved scoring engine, generate the original dataset or fit the original thresholds. The proposed empirical comparison of three classifiers is distinct from the existing synthetic comparison of theoretical and calibrated ARP.
 
-## 5. Scope and authorship
+## 6. Reproducibility and authorship
 
-Independent research project by Candela García, with AI-assisted software development and verification. ARS is a research prototype, not an empirically validated or diagnostic instrument.
+The public methods and notebook calculations are independently executable within their stated scope. The complete instrument, original scoring engine, model parameters and classification constraints remain reserved. Synthetic verification does not establish psychological validity, empirical predictive accuracy or cross-domain measurement equivalence.
+
+Independent research project by Candela García. AI tools assisted mathematical formalisation, software development and technical verification, and supported learning and examination of alternative approaches. ARS is a research prototype, not an empirically validated or diagnostic instrument.
 
 Copyright © 2026 Candela García. All rights reserved. Selected computational methods are provided for academic evaluation; the complete ARS instrument and scientific model are not distributed.
