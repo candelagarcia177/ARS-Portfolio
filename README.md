@@ -61,7 +61,7 @@ The researcher workspace contains six views:
 | Longitudinal Analysis | Changes across available assessment occasions. |
 | Data & Export | CSV/JSON data and metadata within the authorised scope, with a MATLAB import script. |
 
-The current demonstration retains legacy H1–H4 labels in Comparative Analysis; these are not the definitive research questions in the revised scientific portfolio. AI interaction profiles describe context of use and are not scoring inputs. Predominantly instrumental use does not imply exclusive instrumental use.
+The comparative analysis framework is organised around four psychological dimensions: magnitude, reported positioning, configuration, and applicability/evaluability. AI interaction profiles describe context of use and are not scoring inputs. Predominantly instrumental use does not imply exclusive instrumental use.
 
 **Demonstration scope.** Use fictional inputs, not real personal or psychological information. Assessments can be revised during their original seven-day window; submission is not formal research assessment completion. Empirical calibration is not displayed because the demonstration sample is insufficient for meaningful fitting. The demo does not perform inferential hypothesis testing or empirical validation. Longitudinal visualisation does not guarantee study-length data retention.
 
