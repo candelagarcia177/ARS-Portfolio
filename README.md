@@ -54,12 +54,14 @@ The researcher workspace contains six views:
 
 | View | Purpose |
 | --- | --- |
-| Overview | Available assessments and sample composition. |
-| Participants | Individual relational networks and assessments. |
-| Comparative Analysis | ARS, HMT positioning, property configurations and applicability/evaluability across referent types and AI interaction profiles. |
-| Model Evaluation | Correspondence between reported HMT positions and estimated ARP. |
-| Longitudinal Analysis | Changes across available assessment occasions. |
-| Data & Export | CSV/JSON data and metadata within the authorised scope, with a MATLAB import script. |
+| Research Overview | Sample characteristics, relational composition and assessment coverage. |
+| Relational Analysis | Psychological comparison across human and AI referents and AI interaction profiles. |
+| Model Evaluation | HMT–ARP correspondence, discrepancies, uncertainty, calibration and transfer evaluation. |
+| Longitudinal Analysis | Temporal evolution of psychological and methodological outcomes at individual and population levels. |
+| Participants | Individual relational networks, synchronised HMT, ARS and ARP maps, and assessment details. |
+| Data Workspace | Structured datasets, data quality, traceability and authorised CSV/JSON export, with a MATLAB import script. |
+
+Longitudinal analysis distinguishes psychological outcomes from methodological outcomes, with individual referent trajectories and population comparisons across observed occasions.
 
 The comparative analysis framework is organised around four psychological dimensions: magnitude, reported positioning, configuration, and applicability/evaluability. AI interaction profiles describe context of use and are not scoring inputs. Predominantly instrumental use does not imply exclusive instrumental use.
 
