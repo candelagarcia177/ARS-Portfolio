@@ -87,7 +87,7 @@ Python 3.12. The selected computational methods use only the standard library. F
 python -m unittest discover -s tests -v
 ```
 
-The previously recorded verification reported ten passing automated checks on Python 3.12.16.
+The previously recorded verification reported ten passing automated checks on Python 3.12.16. See the [automated verification history](https://github.com/candelagarcia177/ARS-Portfolio/actions/workflows/verify-notebook.yml).
 
 ```python
 from ars_methods.normalization import normalize_response
@@ -99,18 +99,18 @@ print(normalize_response(3))  # 1/2
 
 [Open the computational notebook](notebooks/ARS_Computational_Experiments.ipynb)
 
-The notebook documents controlled mathematical behaviour, incomplete information, synthetic calibration and independent evaluation under a changed label mechanism. It recalculates selected metrics from included aggregate synthetic outputs.
+The notebook documents controlled mathematical behaviour, incomplete information, synthetic calibration and independent evaluation with a controlled synthetic label perturbation. It recalculates selected metrics from included aggregate synthetic outputs.
 
 ```bash
-python -m pip install notebook pandas matplotlib
-python -m notebook notebooks/ARS_Computational_Experiments.ipynb
+python -m pip install -r requirements-notebook.txt
+python -m nbconvert --to notebook --execute notebooks/ARS_Computational_Experiments.ipynb --output ARS_Computational_Experiments.executed.ipynb
 ```
 
 Run all cells in order. No external data or private modules are required. The notebook does not rerun the reserved scoring engine, generate the original dataset or fit the original thresholds. The proposed empirical comparison of three classifiers is distinct from the existing synthetic comparison of theoretical and calibrated ARP.
 
 ## 6. Reproducibility and authorship
 
-The public methods and notebook calculations are independently executable within their stated scope. The complete instrument, original scoring engine, model parameters and classification constraints remain reserved. Synthetic verification does not establish psychological validity, empirical predictive accuracy or cross-domain measurement equivalence.
+The public methods and notebook calculations are independently executable within their stated scope. The complete instrument, original scoring engine, undisclosed parameter configurations and detailed classification constraints remain reserved. The scientific portfolio discloses selected mathematical specifications. Synthetic verification does not establish psychological validity, empirical predictive accuracy or cross-domain measurement equivalence.
 
 Independent research project by Candela García. AI tools assisted mathematical formalisation, software development and technical verification, and supported learning and examination of alternative approaches. ARS is a research prototype, not an empirically validated or diagnostic instrument.
 
