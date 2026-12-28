@@ -114,6 +114,6 @@ Run all cells in order. No external data or private modules are required. The no
 
 The public methods and notebook calculations are independently executable within their stated scope. The complete instrument, original scoring engine, undisclosed parameter configurations and detailed classification constraints remain reserved. The scientific portfolio discloses selected mathematical specifications. Synthetic verification does not establish psychological validity, empirical predictive accuracy or cross-domain measurement equivalence.
 
-Independent research project by Candela García. AI tools assisted mathematical formalisation, software development and technical verification, and supported learning and examination of alternative approaches. ARS is a research prototype, not an empirically validated or diagnostic instrument.
+Independent research project by Candela García. Further details on the development process and authorship are provided in the accompanying scientific portfolio. ARS is a research prototype, not an empirically validated or diagnostic instrument.
 
 Copyright © 2026 Candela García. All rights reserved. Selected computational methods are provided for academic evaluation; the complete ARS instrument and scientific model are not distributed.
